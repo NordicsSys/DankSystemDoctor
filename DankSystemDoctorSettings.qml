@@ -3,6 +3,7 @@ import Quickshell
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -75,7 +76,7 @@ PluginSettings {
 
             Item { width: 1; height: Theme.spacingXS }
 
-            DankButton {
+            DButton {
                 text: "Test Ollama Connection"
                 iconName: "wifi_find"
                 width: parent.width
@@ -218,21 +219,21 @@ PluginSettings {
             anchors.margins: Theme.spacingM
             spacing: Theme.spacingS
 
-            DankButton {
+            DButton {
                 text: "Force Metrics Refresh"
                 iconName: "refresh"
                 width: parent.width
                 onClicked: SystemDoctorService.refreshMetrics()
             }
 
-            DankButton {
+            DButton {
                 text: "Force Log Refresh"
                 iconName: "sync"
                 width: parent.width
                 onClicked: SystemDoctorService.refreshLogs()
             }
 
-            DankButton {
+            DButton {
                 text: "Clear Journal Cache (user-level)"
                 iconName: "delete_sweep"
                 width: parent.width
@@ -244,7 +245,7 @@ PluginSettings {
                 }
             }
 
-            DankButton {
+            DButton {
                 text: "Clear System Journal (root)"
                 iconName: "admin_panel_settings"
                 width: parent.width

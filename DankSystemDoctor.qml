@@ -3,6 +3,7 @@ import Quickshell
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -40,7 +41,7 @@ PluginComponent {
                 return "#F44336";
             }
 
-            DankIcon {
+            DIcon {
                 name: SystemDoctorService.healthIcon
                 color: hPill.pillColor
                 size: root.iconSize
@@ -68,7 +69,7 @@ PluginComponent {
                 return "#F44336";
             }
 
-            DankIcon {
+            DIcon {
                 name: SystemDoctorService.healthIcon
                 color: vPill.pillColor
                 size: root.iconSize
