@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Column {
     id: root
@@ -29,7 +30,7 @@ Column {
             anchors.margins: Theme.spacingS
             height: 32
             spacing: Theme.spacingS
-            DankIcon {
+            DIcon {
                 name: pill.status === "Critical" ? "dangerous" : (pill.status === "Warning" ? "warning" : "monitor_heart")
                 color: pill.status === "Critical" ? "#F44336" : (pill.status === "Warning" ? "#FF9800" : Theme.primary)
                 size: 18
@@ -97,7 +98,7 @@ Column {
                 spacing: Theme.spacingXS
                 clip: true
 
-                DankIcon {
+                DIcon {
                     name: card.icon
                     color: card.cardColor
                     size: 14
@@ -153,7 +154,7 @@ Column {
     }
 
     // --- Tab bar ---
-    DankTabBar {
+    DTabBar {
         id: tabBar
         width: parent.width - Theme.spacingS * 2
         anchors.horizontalCenter: parent.horizontalCenter
@@ -249,7 +250,7 @@ Column {
                         Column {
                             anchors.centerIn: parent
                             spacing: 4
-                            DankIcon {
+                            DIcon {
                                 name: modelData.icon
                                 size: 24
                                 color: modelData.value > 85 ? "#F44336" : (modelData.value > 70 ? "#FF9800" : Theme.primary)
@@ -512,7 +513,7 @@ Column {
                 width: parent.width
                 spacing: Theme.spacingS
 
-                DankIcon {
+                DIcon {
                     name: "article"
                     color: SystemDoctorService.logErrors.length > 0 ? "#FF9800" : Theme.primary
                     size: 18
@@ -629,7 +630,7 @@ Column {
                         Row {
                             width: parent.width - Theme.spacingM * 2
                             spacing: Theme.spacingS
-                            DankIcon { name: "system_update"; color: Theme.primary; size: 20; anchors.verticalCenter: parent.verticalCenter }
+                            DIcon { name: "system_update"; color: Theme.primary; size: 20; anchors.verticalCenter: parent.verticalCenter }
                             StyledText {
                                 text: "Updates"
                                 font.pixelSize: Theme.fontSizeMedium
@@ -681,13 +682,13 @@ Column {
                         Row {
                             visible: SystemDoctorService.updateCount > 0 && !SystemDoctorService.updateInProgress
                             spacing: Theme.spacingS
-                            DankButton {
+                            DButton {
                                 text: "Create snapshot first"
                                 iconName: "save"
                                 height: 32
                                 onClicked: SystemDoctorService.runUpdateNow(true)
                             }
-                            DankButton {
+                            DButton {
                                 text: "Update now"
                                 iconName: "system_update"
                                 height: 32
@@ -768,7 +769,7 @@ Column {
                                 width: 50
                                 anchors.verticalCenter: parent.verticalCenter
                             }
-                            DankButton {
+                            DButton {
                                 text: "Run"
                                 iconName: "play_arrow"
                                 height: 28

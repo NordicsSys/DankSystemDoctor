@@ -5,6 +5,7 @@ import Quickshell.Io
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -168,7 +169,7 @@ Item {
                         spacing: 4
                         anchors.verticalCenter: parent.verticalCenter
 
-                        DankIcon {
+                        DIcon {
                             name: modelData.icon
                             color: Theme.surfaceVariantText
                             size: 14
@@ -220,7 +221,7 @@ Item {
                 }
             }
 
-            DankButton {
+            DButton {
                 id: analyzeBtn
                 text: root.isLoading ? "Analyzing..." : "Ask AI Doctor"
                 iconName: root.isLoading ? "hourglass_top" : "smart_toy"
@@ -267,7 +268,7 @@ Item {
                 anchors.margins: Theme.spacingS
                 spacing: Theme.spacingS
 
-                DankIcon { name: "error"; color: "#F44336"; size: 18; anchors.verticalCenter: parent.verticalCenter }
+                DIcon { name: "error"; color: "#F44336"; size: 18; anchors.verticalCenter: parent.verticalCenter }
 
                 StyledText {
                     id: errorText
@@ -311,7 +312,7 @@ Item {
                         anchors.rightMargin: Theme.spacingXS
                         spacing: Theme.spacingS
 
-                        DankIcon {
+                        DIcon {
                             name: fixRow.modelData.needsRoot ? "admin_panel_settings" : "terminal"
                             color: fixRow.modelData.needsRoot ? "#FF9800" : Theme.primary
                             size: 16
@@ -328,7 +329,7 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                         }
 
-                        DankButton {
+                        DButton {
                             id: applyBtn
                             text: "Apply"
                             iconName: "play_arrow"
